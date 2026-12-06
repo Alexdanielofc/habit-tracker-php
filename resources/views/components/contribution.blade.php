@@ -14,6 +14,13 @@
       ? $habit->color
       : (HabitColor::tryFrom((string) $habit->color) ?? HabitColor::Blue);
   $doneSquareClasses = $habitColor->dotClasses();
+
+  // Pré-indexação O(1) em hash map evitando 365 varreduras lineares na Collection por hábito
+  $completedDates = [];
+  foreach ($habit->habitLogs as $log) {
+      $completedDates[substr((string) $log->completed_at, 0, 10)] = true;
+  }
+  $yearTotalCompleted = count($completedDates);
 @endphp
 
 <section class="ht-card p-5">
@@ -24,9 +31,14 @@
       </h2>
       <x-habit-badge :habit="$habit" />
     </div>
-    <span class="font-mono text-xs font-medium text-ink-soft">
-      {{ $selectedYear }}
-    </span>
+    <div class="flex items-center gap-2 text-xs text-ink-soft">
+      <span class="rounded-md bg-surface-2 px-2 py-0.5 font-semibold text-ink">
+        {{ $yearTotalCompleted }} {{ $yearTotalCompleted === 1 ? 'dia concluído' : 'dias concluídos' }}
+      </span>
+      <span class="font-mono font-medium">
+        {{ $selectedYear }}
+      </span>
+    </div>
   </div>
 
   {{-- GRADE ANUAL DE CONTRIBUIÇÃO --}}
@@ -38,7 +50,10 @@
             @if ($day === null)
               <div class="size-3"></div>
             @else
-              @php $done = $habit->wasCompletedOn($day); @endphp
+              @php
+                $dateKey = $day->format('Y-m-d');
+                $done = isset($completedDates[$dateKey]);
+              @endphp
               <div
                 class="size-3 rounded-[3px] transition hover:ring-2 hover:ring-blu4 {{ $done ? $doneSquareClasses : 'bg-slate-200 dark:bg-slate-800' }}"
                 title="{{ $day->format('d/m/Y') }} - {{ $day->locale('pt_BR')->translatedFormat('l') }}{{ $done ? ' (Concluído)' : '' }}"

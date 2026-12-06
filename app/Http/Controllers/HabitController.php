@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\HabitRequest;
 use App\Models\Habit;
 use App\Models\HabitLog;
+use App\Services\HabitStatsService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
@@ -14,13 +15,20 @@ class HabitController extends Controller
 {
     use AuthorizesRequests;
 
-    public function index(): View
+    public function index(HabitStatsService $statsService): View
     {
-        $habits = Auth::user()->habits()
-            ->with('habitLogs')
+        $today = Carbon::today()->toDateString();
+        $user = Auth::user();
+
+        $habits = $user->habits()
+            ->withExists([
+                'habitLogs as completed_today' => fn ($query) => $query->whereDate('completed_at', $today),
+            ])
             ->get();
 
-        return view('dashboard', compact('habits'));
+        $stats = $statsService->forUser($user, $habits);
+
+        return view('dashboard', compact('habits', 'stats'));
     }
 
     /**

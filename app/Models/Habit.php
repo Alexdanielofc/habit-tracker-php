@@ -50,11 +50,22 @@ class Habit extends Model
         return $this->hasMany(HabitLog::class);
     }
 
-    public function wasCompletedToday(): bool
+    public function wasCompletedToday(?Carbon $referenceDate = null): bool
     {
-        return $this->habitLogs
-            ->where('completed_at', Carbon::today()->toDateString())
-            ->isNotEmpty();
+        if ($referenceDate === null && array_key_exists('completed_today', $this->attributes)) {
+            return (bool) $this->attributes['completed_today'];
+        }
+
+        $targetDate = ($referenceDate ?? Carbon::today())->toDateString();
+
+        if ($this->relationLoaded('habitLogs')) {
+            return $this->habitLogs
+                ->contains(fn (HabitLog $log): bool => substr((string) $log->completed_at, 0, 10) === $targetDate);
+        }
+
+        return $this->habitLogs()
+            ->whereDate('completed_at', $targetDate)
+            ->exists();
     }
 
     public function wasCompletedOn(\Carbon\Carbon $date): bool
