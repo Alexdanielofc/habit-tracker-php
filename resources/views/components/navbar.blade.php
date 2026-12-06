@@ -25,12 +25,16 @@
       </a>
     </li>
     <li>
-      <span
-        class="inline-flex cursor-not-allowed items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-ink-soft/60"
-        title="Módulo Calendário será desbloqueado em breve"
+      <a
+        href="{{ route('habits.calendar') }}"
+        @class([
+          'inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-semibold transition',
+          'bg-blu6 text-white shadow-xs' => Route::is('habits.calendar'),
+          'text-ink-soft hover:bg-surface-2 hover:text-ink' => ! Route::is('habits.calendar'),
+        ])
       >
-        Calendário <span aria-hidden="true" class="text-xs">🔒</span>
-      </span>
+        Calendário
+      </a>
     </li>
     <li>
       <a

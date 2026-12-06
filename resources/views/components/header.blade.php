@@ -46,13 +46,17 @@
           Histórico
         </a>
 
-        <span
-          class="inline-flex cursor-not-allowed items-center gap-1 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-500"
-          title="Disponível em breve"
-          aria-disabled="true"
+        <a
+          href="{{ route('habits.calendar') }}"
+          @class([
+            'rounded-lg px-3 py-1.5 text-sm font-medium transition-colors',
+            'bg-blu6/20 font-semibold text-blu3 ring-1 ring-blu5/40' => request()->routeIs('habits.calendar'),
+            'text-slate-300 hover:bg-slate-800/80 hover:text-white' => ! request()->routeIs('habits.calendar'),
+          ])
+          @if (request()->routeIs('habits.calendar')) aria-current="page" @endif
         >
-          Calendário <span aria-hidden="true" class="text-xs">🔒</span>
-        </span>
+          Calendário
+        </a>
 
         <a
           href="{{ route('habit.settings') }}"
@@ -178,9 +182,16 @@
           Histórico
         </a>
 
-        <span class="rounded-lg px-3 py-2 text-sm font-medium text-slate-500">
-          Calendário 🔒
-        </span>
+        <a
+          href="{{ route('habits.calendar') }}"
+          @class([
+            'rounded-lg px-3 py-2 text-sm font-medium transition',
+            'bg-blu6/20 font-semibold text-blu3' => request()->routeIs('habits.calendar'),
+            'text-slate-200 hover:bg-slate-800' => ! request()->routeIs('habits.calendar'),
+          ])
+        >
+          Calendário
+        </a>
 
         <a
           href="{{ route('habit.settings') }}"

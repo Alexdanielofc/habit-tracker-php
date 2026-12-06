@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\HabitRequest;
+use App\Http\Requests\ToggleHabitDateRequest;
 use App\Models\Habit;
 use App\Models\HabitLog;
+use App\Services\HabitCalendarService;
 use App\Services\HabitStatsService;
 use Illuminate\Foundation\Auth\Access\AuthorizesRequests;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -173,5 +177,55 @@ class HabitController extends Controller
             ->get();
 
         return view('habits.history', compact('habits', 'selectedYear', 'availableYears'));
+    }
+
+    public function calendar(Request $request, HabitCalendarService $calendarService): View
+    {
+        $user = Auth::user();
+        $habits = $user->habits()->get();
+
+        $calendar = $calendarService->buildMonth(
+            user: $user,
+            habits: $habits,
+            monthParam: $request->query('month'),
+            selectedDateParam: $request->query('date'),
+        );
+
+        return view('habits.calendar', compact('habits', 'calendar'));
+    }
+
+    public function toggleOnDate(ToggleHabitDateRequest $request, Habit $habit): RedirectResponse
+    {
+        $this->authorize('toggle', $habit);
+
+        $targetDate = Carbon::createFromFormat('Y-m-d', $request->validated('date'))->startOfDay();
+        $targetDateString = $targetDate->toDateString();
+
+        $log = HabitLog::query()
+            ->where('habit_id', $habit->id)
+            ->where('user_id', Auth::id())
+            ->whereDate('completed_at', $targetDateString)
+            ->first();
+
+        if ($log) {
+            $log->delete();
+            $alert = 'warning';
+            $message = 'Hábito desmarcado em '.$targetDate->format('d/m/Y').'.';
+        } else {
+            HabitLog::query()->create([
+                'user_id' => Auth::id(),
+                'habit_id' => $habit->id,
+                'completed_at' => $targetDateString,
+            ]);
+            $alert = 'success';
+            $message = 'Hábito concluído em '.$targetDate->format('d/m/Y').'!';
+        }
+
+        return redirect()
+            ->route('habits.calendar', [
+                'month' => $targetDate->format('Y-m'),
+                'date' => $targetDateString,
+            ])
+            ->with($alert, $message);
     }
 }

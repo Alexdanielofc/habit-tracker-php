@@ -27,6 +27,8 @@ Route::middleware(['auth'])->group(function (): void {
     // HABITS
     Route::resource('/dashboard/habits', HabitController::class)->except('show');
     Route::get('/dashboard/habits/historico/{year?}', [HabitController::class, 'history'])->name('habits.history');
+    Route::get('/dashboard/habits/calendario', [HabitController::class, 'calendar'])->name('habits.calendar');
+    Route::post('/dashboard/habits/{habit}/calendario/toggle', [HabitController::class, 'toggleOnDate'])->name('habits.calendar.toggle');
     Route::get('/dashboard/habits/configurar', [HabitController::class, 'settings'])->name('habit.settings');
     Route::post('/dashboard/habits/{habit}/toggle', [HabitController::class, 'toggle'])->name('habit.toggle');
 });
