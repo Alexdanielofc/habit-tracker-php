@@ -14,6 +14,7 @@
 /.vscode
 /.zed
 /auth.json
+/backups
 /dist
 /node_modules
 /public/build

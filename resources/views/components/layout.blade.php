@@ -1,9 +1,13 @@
-@props(['title' => null])
+@props([
+  'title' => null,
+  'description' => 'Habit Tracker — Gerencie hábitos diários por categorias, acompanhe sequências (streaks), calendário mensal interativo e mapa anual estilo GitHub.',
+])
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ $description }}">
   <title>{{ $title ? $title . ' | ' . config('app.name') : config('app.name') }}</title>
 
   {{-- Preload da fonte variável auto-hospedada --}}
@@ -44,11 +48,18 @@
 </head>
 
 <body class="flex min-h-screen flex-col font-sans text-ink antialiased">
+  {{-- SKIP LINK DE ACESSIBILIDADE POR TECLADO (WCAG 2.2 / ABNT NBR 17225) --}}
+  <a
+    href="#conteudo-principal"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-blu6 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg focus:outline-2 focus:outline-offset-2 focus:outline-blu3"
+  >
+    Pular para o conteúdo principal
+  </a>
 
   {{-- HEADER --}}
   <x-header />
 
-  <main class="flex-1">
+  <main id="conteudo-principal" tabindex="-1" class="flex-1 focus:outline-none">
     {{ $slot }}
   </main>
 

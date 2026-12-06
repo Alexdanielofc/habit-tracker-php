@@ -1,9 +1,15 @@
 <footer class="border-t border-chrome-line bg-chrome px-4 py-5 text-chrome-ink sm:px-6">
   <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-sm sm:flex-row">
-    <div class="flex items-center gap-2 text-slate-300">
+    <div class="flex flex-wrap items-center justify-center gap-2 text-slate-300">
       <span class="font-bold text-white">Habit Tracker</span>
       <span class="text-slate-600" aria-hidden="true">&bull;</span>
-      <span class="text-xs text-slate-400">Consistência diária com clareza visual</span>
+      <a href="{{ route('site.privacy') }}" class="text-xs text-slate-400 transition hover:text-blu3">
+        Privacidade (LGPD)
+      </a>
+      <span class="text-slate-600" aria-hidden="true">&bull;</span>
+      <a href="{{ route('site.terms') }}" class="text-xs text-slate-400 transition hover:text-blu3">
+        Termos de Uso
+      </a>
     </div>
 
     <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-slate-400">

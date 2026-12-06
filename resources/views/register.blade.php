@@ -24,6 +24,7 @@
             value="{{ old('name') }}"
             placeholder="Seu nome"
             autocomplete="name"
+            @error('name') aria-invalid="true" @enderror
             class="w-full @error('name') !border-red6 @enderror"
           >
           @error('name')
@@ -44,6 +45,7 @@
             value="{{ old('email') }}"
             placeholder="seu@email.com"
             autocomplete="email"
+            @error('email') aria-invalid="true" @enderror
             class="w-full @error('email') !border-red6 @enderror"
           >
           @error('email')
@@ -63,6 +65,7 @@
             name="password"
             placeholder="Mínimo de 6 caracteres"
             autocomplete="new-password"
+            @error('password') aria-invalid="true" @enderror
             class="w-full @error('password') !border-red6 @enderror"
           >
           @error('password')
@@ -86,7 +89,13 @@
           >
         </div>
 
-        <button type="submit" class="ht-btn-primary mt-2 w-full py-2.5">
+        <p class="text-xs leading-relaxed text-ink-soft">
+          Ao criar sua conta, você declara ciência do nosso
+          <a href="{{ route('site.privacy') }}" class="font-semibold text-accent hover:underline">Aviso de Privacidade (LGPD)</a>
+          e dos <a href="{{ route('site.terms') }}" class="font-semibold text-accent hover:underline">Termos de Uso</a>.
+        </p>
+
+        <button type="submit" class="ht-btn-primary mt-1 w-full py-2.5">
           Criar Conta
         </button>
 

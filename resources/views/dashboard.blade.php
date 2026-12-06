@@ -141,9 +141,9 @@
                 <input
                   id="habit-check-{{ $item->id }}"
                   type="checkbox"
+                  data-auto-submit
                   class="size-5 cursor-pointer rounded border-line accent-blu6"
                   {{ $completedToday ? 'checked' : '' }}
-                  onchange="document.getElementById('form-{{ $item->id }}').submit()"
                 />
                 <span
                   @class([

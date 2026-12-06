@@ -283,8 +283,10 @@ New-Item -ItemType Directory -Path $runtimeScriptsDir -Force | Out-Null
 $allowedScripts = @(
     "bootstrap.ps1",
     "criar-atalho.ps1",
+    "executar-backup.ps1",
     "iniciar-servicos.ps1",
-    "parar-servicos.ps1"
+    "parar-servicos.ps1",
+    "restaurar-backup.ps1"
 )
 foreach ($scr in $allowedScripts) {
     Copy-Item -Path (Join-Path $RootDir "scripts\$scr") -Destination $runtimeScriptsDir -Force
@@ -303,6 +305,7 @@ $emptyDirs = @(
     "storage\framework\locks",
     "storage\framework\pids",
     "storage\logs",
+    "backups",
     "data"
 )
 foreach ($dir in $emptyDirs) {
@@ -321,7 +324,9 @@ $rootFiles = @(
     "iniciar.bat",
     "parar.bat",
     "primeira-execucao.bat",
-    "criar-atalho.bat"
+    "criar-atalho.bat",
+    "backup.bat",
+    "restaurar.bat"
 )
 foreach ($file in $rootFiles) {
     $src = Join-Path $RootDir $file

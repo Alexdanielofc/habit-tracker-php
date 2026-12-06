@@ -230,9 +230,9 @@
                       <input
                         id="cal-habit-{{ $item->id }}"
                         type="checkbox"
+                        data-auto-submit
                         class="size-4.5 cursor-pointer rounded border-line accent-blu6"
                         @checked($doneOnSelected)
-                        onchange="document.getElementById('cal-form-{{ $item->id }}').submit()"
                       >
                       <span
                         @class([

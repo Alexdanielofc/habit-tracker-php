@@ -24,6 +24,7 @@
             value="{{ old('email') }}"
             placeholder="seu@email.com"
             autocomplete="email"
+            @error('email') aria-invalid="true" @enderror
             class="w-full @error('email') !border-red6 @enderror"
           >
           @error('email')
@@ -43,6 +44,7 @@
             name="password"
             placeholder="••••••••"
             autocomplete="current-password"
+            @error('password') aria-invalid="true" @enderror
             class="w-full @error('password') !border-red6 @enderror"
           >
           @error('password')

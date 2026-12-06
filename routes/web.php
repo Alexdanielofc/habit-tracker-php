@@ -1,13 +1,16 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HabitController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
-// SITE PÚBLICO
+// SITE PÚBLICO E TRANSPARÊNCIA (LGPD)
 Route::get('/', [SiteController::class, 'index'])->name('site.index');
+Route::get('/privacidade', [SiteController::class, 'privacy'])->name('site.privacy');
+Route::get('/termos', [SiteController::class, 'terms'])->name('site.terms');
 
 // VISITANTES (GUEST)
 Route::middleware(['guest'])->group(function (): void {
@@ -20,12 +23,17 @@ Route::middleware(['guest'])->group(function (): void {
         ->name('auth.demo');
 
     Route::get('/register', [RegisterController::class, 'index'])->name('site.register');
-    Route::post('/register', [RegisterController::class, 'store'])->name('auth.register');
+    Route::post('/register', [RegisterController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('auth.register');
 });
 
 // AUTENTICADOS (AUTH)
 Route::middleware(['auth'])->group(function (): void {
     Route::post('/logout', [LoginController::class, 'logout'])->name('auth.logout');
+    Route::delete('/dashboard/conta', [AccountController::class, 'destroy'])
+        ->middleware('throttle:5,1')
+        ->name('account.destroy');
 
     // HABITS
     Route::resource('/dashboard/habits', HabitController::class)->except('show');

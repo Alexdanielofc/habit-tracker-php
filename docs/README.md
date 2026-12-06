@@ -18,3 +18,5 @@
    - Suíte completa de testes Unitários e de Feature migrada e expandida para **Pest 5** com *Datasets* e matriz de isolamento entre usuários.
 8. [Módulo 8 — MySQL Exclusivo, Pacote Portátil em Pasta Única e Documentação Final](modulo-08-mysql-exclusivo-pacote-portatil.md)
    - Paridade 100% MySQL (aplicação e `habit_tracker_test`), empacotamento portátil autocontido para Windows (`PHP + MySQL` em pasta única) e documentação consolidada.
+9. [Módulo 9 — Blindagem Pré-Publicação (OWASP 2025 + LGPD + WCAG 2.2 + Backup)](modulo-09-hardening-pre-publicacao.md)
+   - Cabeçalhos HTTP de segurança (`CSP`, `nosniff`, `frame-ancestors`, `HSTS`), `composer audit` zerado, páginas LGPD/Termos + exclusão de conta pelo titular, *Skip Link* WCAG 2.2, proteção anti-clique duplo, páginas de erro customizadas (`403`/`404`/`419`/`429`/`500`) e backup/restauração com hash `SHA-256`.

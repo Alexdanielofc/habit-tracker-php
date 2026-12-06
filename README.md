@@ -11,7 +11,7 @@ Sistema web completo de acompanhamento de hábitos diários construído com **PH
 - **Calendário Mensal Interativo:** navegue entre meses (`anterior`, `hoje`, `próximo`), acompanhe a proporção cumprida em cada dia e registre ajustes em datas passadas com bloqueio automático de datas futuras.
 - **Mapa Anual estilo GitHub:** grade anual de 365/366 dias por hábito com busca indexada em $O(1)$ e coloração personalizada.
 - **Conta Demo em 1 Clique:** experimente todos os recursos instantaneamente na tela inicial ou no login com 6 meses de histórico realista pré-populado via `DemoSeeder` idempotente.
-- **Segurança & UX Moderna:** isolamento estrito por usuário via `HabitPolicy`, Rate Limiting (`throttle`) contra força bruta, prevenção de enumeração de e-mails, opção **"Lembrar de mim"** (`remember_token`) e confirmação de exclusão acessível com `<dialog>` HTML5 nativo.
+- **Segurança OWASP &amp; Conformidade LGPD / WCAG 2.2:** cabeçalhos HTTP de segurança (`CSP` com `frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, `HSTS`), isolamento estrito via `HabitPolicy`, Rate Limiting (`throttle`), prevenção de enumeração de e-mails, opção **"Lembrar de mim"**, trava anti-clique duplo, *Skip Link* de teclado, páginas de **Privacidade (LGPD)** / **Termos** e exclusão definitiva de conta pelo titular (`<dialog>` nativo).
 - **100% Offline-Ready & Portátil:** fonte variável `.woff2` auto-hospedada sem dependências externas e empacotador automático (`PHP + MySQL` portáteis em uma única pasta Windows).
 
 ---
@@ -113,7 +113,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\montar-pacote.ps1
 1. Extraia a pasta `HabitTracker` em qualquer diretório local (ex.: `C:\HabitTracker`).
 2. Dê dois cliques em **`iniciar.bat`** (ou execute `criar-atalho.bat` para criar os atalhos na Área de Trabalho).
    - Na primeira execução, o sistema inicializa o MySQL portátil em `data\mysql` em uma porta livre (`3307+`), cria credenciais exclusivas de menor privilégio, roda todas as migrations + `DemoSeeder` e abre o navegador automaticamente!
-3. Para encerrar com segurança, execute **`parar.bat`** (ou o atalho **Desligar Habit Tracker**).
+3. Para gerar ou restaurar backups verificados (`SHA-256`) com o sistema ativo, execute **`backup.bat`** ou **`restaurar.bat`** (arquivos salvos em `backups\`).
+4. Para encerrar com segurança, execute **`parar.bat`** (ou o atalho **Desligar Habit Tracker**).
 
 ---
 

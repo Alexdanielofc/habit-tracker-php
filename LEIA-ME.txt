@@ -24,7 +24,14 @@
 - Isso encerra o servidor web PHP e realiza o desligamento gracioso do
   banco de dados MySQL portatil sem corromper dados.
 
-4. ESTRUTURA 100% PORTATIL
+4. BACKUP E RESTAURACAO VERIFICADA
+----------------------------------
+- Com o sistema ligado, execute "backup.bat" para salvar uma copia
+  completa (.sql + checksum .sha256) na pasta "backups\".
+- Para restaurar o backup mais recente (ou um arquivo especifico),
+  execute "restaurar.bat".
+
+5. ESTRUTURA 100% PORTATIL
 --------------------------
 - Todos os dados ficam salvos localmente dentro da pasta "data\mysql".
 - Nenhum servico global do Windows e instalado ou alterado.
