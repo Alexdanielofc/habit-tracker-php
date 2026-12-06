@@ -24,7 +24,7 @@ class LoginRequest extends FormRequest
     {
         return [
             'email' => ['required', 'email'],
-            'password' => ['required', 'min:6','max:60'],
+            'password' => ['required', 'min:6', 'max:60'],
         ];
     }
 
@@ -38,5 +38,4 @@ class LoginRequest extends FormRequest
             'password.max' => 'A senha deve ter no máximo :max caracteres.',
         ];
     }
-
 }

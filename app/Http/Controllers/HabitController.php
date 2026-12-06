@@ -82,13 +82,13 @@ class HabitController extends Controller
      */
     public function destroy(Habit $habit)
     {
-        $this->authorize('update', $habit);
+        $this->authorize('delete', $habit);
 
         $habit->delete();
 
         return redirect()
             ->route('habits.index')
-            ->with('error', 'Hábito deletado com sucesso!');
+            ->with('success', 'Hábito deletado com sucesso!');
     }
 
     public function settings()

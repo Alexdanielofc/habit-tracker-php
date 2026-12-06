@@ -38,14 +38,14 @@ class HabitFactory extends Factory
             'Escrever uma carta ou mensagem para um amigo',
             'Aprender uma habilidade prática, como costura ou carpintaria',
             'Praticar um instrumento musical por 20 minutos',
-            ];
+        ];
 
         return [
             'name' => $this
                 ->faker
                 ->unique()
                 ->randomElement($habits),
-            'user_id' => 1
+            'user_id' => 1,
         ];
     }
 }

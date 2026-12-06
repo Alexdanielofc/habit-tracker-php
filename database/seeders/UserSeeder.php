@@ -2,9 +2,8 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\User;
 use Illuminate\Database\Seeder;
-use App\models\User;
 
 class UserSeeder extends Seeder
 {
@@ -16,7 +15,7 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Alex Daniel',
             'email' => 'alexdaniel@gmail.com',
-            'password' => '123456'
+            'password' => '123456',
         ]);
     }
 }

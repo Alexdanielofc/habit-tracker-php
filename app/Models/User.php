@@ -22,7 +22,6 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
-
     protected $fillable = [
         'name',
         'email',
@@ -32,6 +31,7 @@ class User extends Authenticatable
     protected $hidden = [
         'password',
     ];
+
     protected function casts(): array
     {
         return [
@@ -39,17 +39,15 @@ class User extends Authenticatable
         ];
     }
 
-
     // Um usuario pode ter muitos hábitos
     public function habits(): HasMany
     {
         return $this->hasMany(Habit::class);
     }
 
-    //Um usuário pode ter muitos registros de hábitos
+    // Um usuário pode ter muitos registros de hábitos
     public function habitLogs(): HasMany
     {
         return $this->hasMany(HabitLog::class);
     }
 }
-

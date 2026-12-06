@@ -6,14 +6,15 @@
         Logue
       </h1>
 
-      <p class="mt-4 mb-4 ">
-          Insira seus dados para acessar
+      <p class="mt-4 mb-4">
+        Insira seus dados para acessar
       </p>
 
       <form
-          action="{{ route('auth.login') }}"
-          method="POST"
-          class="flex flex-col">
+        action="{{ route('auth.login') }}"
+        method="POST"
+        class="flex flex-col"
+      >
         @csrf
 
         <div class="flex flex-col gap-2 mb-4">
@@ -21,18 +22,19 @@
             Email
           </label>
           <input
+            id="email"
             type="email"
             name="email"
-            placeholder="your@email.com"
+            value="{{ old('email') }}"
+            placeholder="seu@email.com"
             class="bg-white p-2 habit-shadow @error('email') border-red-500 @enderror"
           >
 
           @error('email')
-          <p class="text-red-500 text-sm">
-            {{ $message }}
-          </p>
+            <p class="text-red-500 text-sm">
+              {{ $message }}
+            </p>
           @enderror
-
         </div>
 
         <div class="flex flex-col gap-2 mb-4">
@@ -40,6 +42,7 @@
             Senha
           </label>
           <input
+            id="password"
             type="password"
             name="password"
             placeholder="********"
@@ -51,7 +54,6 @@
               {{ $message }}
             </p>
           @enderror
-
         </div>
 
         <button
@@ -66,6 +68,7 @@
           <a href="{{ route('site.register') }}" class="underline hover:opacity-50 transition">
             Registre-se
           </a>
+        </p>
 
       </form>
     </section>

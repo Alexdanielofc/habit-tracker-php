@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class HabitLog extends Model
 {
     use HasFactory;
+
     protected $fillable = [
         'habit_id',
         'user_id',
@@ -21,7 +22,7 @@ class HabitLog extends Model
         return $this->belongsTo(User::class);
     }
 
-    //Um registro de hábito pertence a um hábito
+    // Um registro de hábito pertence a um hábito
     public function habit(): BelongsTo
     {
         return $this->belongsTo(Habit::class);

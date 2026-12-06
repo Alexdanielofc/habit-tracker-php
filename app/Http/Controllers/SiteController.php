@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\View\View;
 
-class siteController extends Controller
+class SiteController extends Controller
 {
     //
     public function index(): View
@@ -16,6 +15,7 @@ class siteController extends Controller
     public function dashboard(): View
     {
         $habits = auth()->user()->habits;
+
         return view('dashboard', compact('habits'));
     }
 }

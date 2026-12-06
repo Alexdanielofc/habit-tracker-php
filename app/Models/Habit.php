@@ -45,9 +45,6 @@ class Habit extends Model
 
     /**
      * Gerador do grid por ano
-     *
-     * @param int $year
-     * @return array
      */
     public static function generateYearGrid(int $year): array
     {
