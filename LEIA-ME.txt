@@ -1,0 +1,31 @@
+======================================================================
+                    HABIT TRACKER - GUIA RAPIDO
+======================================================================
+
+1. COMO INICIAR O SISTEMA (ZERO INSTALACAO)
+-------------------------------------------
+- Opcional: execute "criar-atalho.bat" para criar os atalhos
+  "Habit Tracker" e "Desligar Habit Tracker" na Area de Trabalho.
+- Para abrir o sistema, de dois cliques em "iniciar.bat" (ou no atalho).
+- Na primeira execucao, o sistema inicializa automaticamente o MySQL
+  portatil na subpasta "data\mysql", aplica todas as migrations, cria a
+  Conta Demo com historico realista e abre o navegador!
+
+2. ACESSO IMEDIATO (CONTA DEMO EM 1 CLIQUE)
+-------------------------------------------
+- Na tela inicial ou na tela de login, basta clicar no botao
+  "Entrar com Conta Demo" para testar todos os recursos na hora, ou
+  clique em "Criar Conta" para cadastrar sua propria rotina.
+
+3. COMO DESLIGAR O SISTEMA COM SEGURANCA
+----------------------------------------
+- Ao terminar de usar, execute "parar.bat" (ou o atalho vermelho
+  "Desligar Habit Tracker").
+- Isso encerra o servidor web PHP e realiza o desligamento gracioso do
+  banco de dados MySQL portatil sem corromper dados.
+
+4. ESTRUTURA 100% PORTATIL
+--------------------------
+- Todos os dados ficam salvos localmente dentro da pasta "data\mysql".
+- Nenhum servico global do Windows e instalado ou alterado.
+======================================================================

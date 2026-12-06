@@ -61,7 +61,6 @@ Estabilizar a base arquitetural e de segurança do **Habit Tracker** corrigindo 
 
 ---
 
-## ⚠️ Lembrete para o Módulo 8 (Pacote Final / Produção)
-- No `.env` local (ignorado pelo Git), foram ativados temporariamente `SESSION_SAME_SITE=none`, `SESSION_SECURE_COOKIE=true` e `SESSION_PARTITIONED_COOKIE=true` para permitir login dentro do `<iframe>` do **Simple Browser** da IDE em `http://localhost:8000`.
-- **Ação obrigatória no Módulo 8:** restaurar o padrão seguro `SESSION_SAME_SITE=lax` (sem `Partitioned`/`SameSite=none`) no `.env` e no `.env` do pacote portátil final.
+## ✅ Nota de Sessão Finalizada no Módulo 8
+- Restaurado `SESSION_SAME_SITE=lax` tanto no `.env` local quanto no `.env.example` e no provisionador portátil `scripts/bootstrap.ps1`.
 
