@@ -1,49 +1,60 @@
-<x-layout>
-  <main class="max-w-5xl mx-auto py-10 px-4 w-full ">
-
-    {{-- NAVBAR --}}
+<x-layout title="Gerenciar Hábitos">
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
     <x-navbar />
 
-
-      <x-title>
-        Configurar Hábitos
+    <div class="mb-6 flex flex-col gap-1">
+      <span class="text-xs font-semibold uppercase tracking-wider text-accent">
+        Configurações
+      </span>
+      <x-title class="!normal-case">
+        Gerenciar Hábitos
       </x-title>
+    </div>
 
-      <ul class="flex flex-col gap-2 mt-2">
-        @forelse ($habits as $item)
-          <li class="flex gap-2  items-center justify-between w-full">
+    <ul class="flex flex-col gap-3">
+      @forelse ($habits as $item)
+        <li class="ht-card flex items-center justify-between gap-3 px-4 py-3.5">
+          <p class="font-semibold text-ink">
+            {{ $item->name }}
+          </p>
 
-            {{-- ITEM --}}
-            <div class="habit-shadow-lg p-2 bg-boxhab w-full">
-              <p class="font-bold text-md">
-                {{ $item->name }}
-              </p>
-            </div>
-
-            {{-- EDIT --}}
-            <a href="{{ route('habits.edit', $item) }}" class="habit-shadow-lg bg-pen p-2 border-2 hover:opacity-50 cursor-pointer">
+          <div class="flex shrink-0 items-center gap-2">
+            {{-- EDITAR --}}
+            <a
+              href="{{ route('habits.edit', $item) }}"
+              title="Editar hábito"
+              aria-label="Editar {{ $item->name }}"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-line bg-surface-2 text-ink-soft transition hover:border-blu4 hover:text-accent"
+            >
               <x-icons.pen />
             </a>
 
-            {{-- DELETE --}}
-            <form action="{{ route('habits.destroy', $item) }}" method="POST" class="">
+            {{-- EXCLUIR --}}
+            <form action="{{ route('habits.destroy', $item) }}" method="POST">
               @csrf
               @method('DELETE')
 
-              <button type="submit" class="habit-shadow-lg bg-trash  p-2 border-2 hover:opacity-50">
+              <button
+                type="submit"
+                title="Excluir hábito"
+                aria-label="Excluir {{ $item->name }}"
+                class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-red2 bg-red1 text-red6 transition hover:bg-red2/60"
+              >
                 <x-icons.trash />
               </button>
             </form>
-
-          </li>
-        @empty
-          <p class="mb-4">
-            Ainda não tem nenhum hábito cadastrado.
+          </div>
+        </li>
+      @empty
+        <li class="ht-card flex flex-col items-center justify-center gap-3 p-8 text-center">
+          <p class="text-base font-medium text-ink-soft">
+            Você ainda não cadastrou nenhum hábito para gerenciar.
           </p>
-          <a href="{{ route('habits.create') }}" class="bg-white p-2 border-2 hover:underline">
-            Cadastre um novo hábito agora
+          <a href="{{ route('habits.create') }}" class="ht-btn-primary">
+            + Cadastrar novo hábito
           </a>
-        @endforelse
-      </ul>
-  </main>
+        </li>
+      @endforelse
+    </ul>
+  </div>
 </x-layout>

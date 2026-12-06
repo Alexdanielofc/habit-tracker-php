@@ -1,10 +1,15 @@
+@props(['title' => null])
 <!doctype html>
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ config('app.name') }}</title>
+  <title>{{ $title ? $title . ' | ' . config('app.name') : config('app.name') }}</title>
 
+  {{-- Preload da fonte variável auto-hospedada --}}
+  <link rel="preload" href="{{ asset('fonts/ibm-plex-sans-latin-400-700.woff2') }}" as="font" type="font/woff2" crossorigin>
+
+  {{-- Favicons & Manifest --}}
   <link rel="apple-touch-icon" sizes="57x57" href="{{ asset('apple-icon-57x57.png') }}">
   <link rel="apple-touch-icon" sizes="60x60" href="{{ asset('apple-icon-60x60.png') }}">
   <link rel="apple-touch-icon" sizes="72x72" href="{{ asset('apple-icon-72x72.png') }}">
@@ -19,24 +24,31 @@
   <link rel="icon" type="image/png" sizes="96x96" href="{{ asset('favicon-96x96.png') }}">
   <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('favicon-16x16.png') }}">
   <link rel="manifest" href="{{ asset('manifest.json') }}">
-  <meta name="msapplication-TileColor" content="#ffffff">
+  <meta name="msapplication-TileColor" content="#0f172a">
   <meta name="msapplication-TileImage" content="{{ asset('ms-icon-144x144.png') }}">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#0f172a">
 
-  {{-- Google Fonts (será substituída pela IBM Plex Sans local no Módulo 2) --}}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {{-- Script síncrono anti-FOUC para Light/Dark Mode --}}
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('theme');
+      var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      var activeTheme = storedTheme || (prefersDark ? 'dark' : 'light');
+      if (activeTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    } catch (e) {}
+  </script>
 
   @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="bg-hcbg flex flex-col min-h-screen font-ibm relative">
+<body class="flex min-h-screen flex-col font-sans text-ink antialiased">
 
   {{-- HEADER --}}
   <x-header />
 
-  <main class="flex-1 habit-bg">
+  <main class="flex-1">
     {{ $slot }}
   </main>
 

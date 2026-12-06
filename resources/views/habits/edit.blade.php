@@ -1,42 +1,52 @@
-<x-layout>
-  <main class="max-w-5xl mx-auto py-10 px-4 min-h-[80vh] w-full">
-    <h1 class="font-bold text-2xl text-center">
-      Editar Hábito
-    </h1>
+<x-layout title="Editar Hábito">
+  <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+    <x-navbar />
 
-    <section class="habit-shadow-lg bg-white max-w-150 mx-auto p-10 pb-6 mt-4">
-      <form action="{{ route('habits.update', $habit->id) }}" method="POST" class="flex flex-col">
-        @csrf
-        @method('PUT')
-
-        <div class="flex flex-col gap-2 mb-4">
-          <label for="name" class="text-xl font-bold">
-            Nome do Hábito
-          </label>
-          <input
-            type="text"
-            name="name"
-            placeholder="Ex: Beber 2L de água"
-            class="bg-white p-2 border-2 habit-shadow @error('name') border-red-500 @enderror"
-            value="{{ old('name', $habit->name) }}"
-          >
-
-          @error('name')
-          <p class="text-red-500 text-sm">
-            {{ $message }}
+    <div class="mx-auto max-w-lg">
+      <section class="ht-card p-6 sm:p-8">
+        <div class="mb-6">
+          <h1 class="text-2xl font-bold tracking-tight text-ink">
+            Editar hábito
+          </h1>
+          <p class="mt-1 text-sm text-ink-soft">
+            Atualize a descrição do hábito selecionado.
           </p>
-          @enderror
-
-          <button
-            type="submit"
-            class="habit-btn bg-hc1 mt-2"
-          >
-            Editar Hábito
-          </button>
-
         </div>
 
-      </form>
-    </section>
-  </main>
+        <form action="{{ route('habits.update', $habit->id) }}" method="POST" class="flex flex-col gap-5">
+          @csrf
+          @method('PUT')
+
+          <div class="flex flex-col gap-1.5">
+            <label for="name" class="text-sm font-semibold text-ink">
+              Nome do hábito
+            </label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              value="{{ old('name', $habit->name) }}"
+              placeholder="Ex.: Beber 2L de água"
+              class="w-full @error('name') !border-red6 @enderror"
+            >
+
+            @error('name')
+              <p class="text-xs font-medium text-red6">
+                {{ $message }}
+              </p>
+            @enderror
+          </div>
+
+          <div class="flex items-center justify-end gap-3 pt-2">
+            <a href="{{ route('habit.settings') }}" class="ht-btn-secondary">
+              Voltar
+            </a>
+            <button type="submit" class="ht-btn-primary">
+              Salvar Alterações
+            </button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </div>
 </x-layout>

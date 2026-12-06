@@ -6,31 +6,32 @@
   $message = session($type);
 
   $styles = [
-    'success' => 'bg-green-100 border-green-400 text-green-700',
-    'error' => 'bg-red-100 border-red-400 text-red-700',
-    'warning' => 'bg-yellow-100 border-yellow-400 text-yellow-700'
+    'success' => 'border-grn2 bg-grn1 text-grn7',
+    'error' => 'border-red2 bg-red1 text-red7',
+    'warning' => 'border-yel2 bg-yel1 text-yel8',
   ];
 @endphp
 
-@if(session()->has('success') || session()->has('error') || session()->has('warning'))
-  <div id="toast" class="flex gap-2 absolute top-22 right-10 border-2 p-3 mt-4 items-center
-  {{ $styles[$type] }}">
+@if (session()->has('success') || session()->has('error') || session()->has('warning'))
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed right-4 bottom-5 z-50 flex max-w-sm items-center gap-3 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg transition duration-200 sm:top-20 sm:right-6 sm:bottom-auto {{ $styles[$type] }}"
+  >
+    <x-dynamic-component :component="'icons.' . $type" />
 
-    {{-- ICON --}}
-    <x-dynamic-component :component="'icons.' . $type" class="mt-4" />
-
-    {{-- MESSAGE --}}
-    <p>
+    <p class="flex-1 leading-snug">
       {{ $message }}
     </p>
-  </div>
 
-  <script>
-     setTimeout(() => {
-       const $toast = document.getElementById('toast');
-       if ($toast) {
-         $toast.remove();
-       }
-     }, 3000);
-  </script>
+    <button
+      type="button"
+      data-toast-close
+      aria-label="Fechar notificação"
+      class="cursor-pointer rounded p-1 opacity-70 transition hover:opacity-100"
+    >
+      &times;
+    </button>
+  </div>
 @endif

@@ -1,25 +1,21 @@
-<x-layout>
-  <main class="py-10">
-    <section class="habit-shadow-lg bg-white max-w-150 mx-auto p-10 pb-6 mt-4">
+<x-layout title="Entrar">
+  <div class="mx-auto max-w-md px-4 py-12 sm:px-6">
+    <section class="ht-card p-6 sm:p-8">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold tracking-tight text-ink">
+          Entrar na sua conta
+        </h1>
+        <p class="mt-1 text-sm text-ink-soft">
+          Insira seus dados para acessar seus hábitos diários.
+        </p>
+      </div>
 
-      <h1 class="font-bold text-2xl">
-        Logue
-      </h1>
-
-      <p class="mt-4 mb-4">
-        Insira seus dados para acessar
-      </p>
-
-      <form
-        action="{{ route('auth.login') }}"
-        method="POST"
-        class="flex flex-col"
-      >
+      <form action="{{ route('auth.login') }}" method="POST" class="flex flex-col gap-4">
         @csrf
 
-        <div class="flex flex-col gap-2 mb-4">
-          <label for="email" class="font-bold">
-            Email
+        <div class="flex flex-col gap-1.5">
+          <label for="email" class="text-sm font-semibold text-ink">
+            E-mail
           </label>
           <input
             id="email"
@@ -27,50 +23,46 @@
             name="email"
             value="{{ old('email') }}"
             placeholder="seu@email.com"
-            class="bg-white p-2 habit-shadow @error('email') border-red-500 @enderror"
+            autocomplete="email"
+            class="w-full @error('email') !border-red6 @enderror"
           >
-
           @error('email')
-            <p class="text-red-500 text-sm">
+            <p class="text-xs font-medium text-red6">
               {{ $message }}
             </p>
           @enderror
         </div>
 
-        <div class="flex flex-col gap-2 mb-4">
-          <label for="password" class="font-bold">
+        <div class="flex flex-col gap-1.5">
+          <label for="password" class="text-sm font-semibold text-ink">
             Senha
           </label>
           <input
             id="password"
             type="password"
             name="password"
-            placeholder="********"
-            class="bg-white p-2 habit-shadow @error('password') border-red-500 @enderror"
+            placeholder="••••••••"
+            autocomplete="current-password"
+            class="w-full @error('password') !border-red6 @enderror"
           >
-
           @error('password')
-            <p class="text-red-500 text-sm">
+            <p class="text-xs font-medium text-red6">
               {{ $message }}
             </p>
           @enderror
         </div>
 
-        <button
-          type="submit"
-          class="mt-4 mb-4 p-2 habit-btn bg-hc1"
-        >
-          Login
+        <button type="submit" class="ht-btn-primary mt-2 w-full py-2.5">
+          Entrar
         </button>
 
-        <p class="text-center">
+        <p class="mt-2 text-center text-sm text-ink-soft">
           Ainda não tem uma conta?
-          <a href="{{ route('site.register') }}" class="underline hover:opacity-50 transition">
-            Registre-se
+          <a href="{{ route('site.register') }}" class="font-semibold text-accent hover:underline">
+            Cadastre-se agora
           </a>
         </p>
-
       </form>
     </section>
-  </main>
+  </div>
 </x-layout>

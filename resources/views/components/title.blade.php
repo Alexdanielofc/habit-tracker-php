@@ -1,3 +1,3 @@
-<h1 class="text-lg mt-8 font-bold">
+<h1 {{ $attributes->merge(['class' => 'text-2xl font-bold tracking-tight text-ink capitalize']) }}>
   {{ $slot }}
 </h1>
