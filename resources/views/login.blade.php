@@ -52,17 +52,45 @@
           @enderror
         </div>
 
-        <button type="submit" class="ht-btn-primary mt-2 w-full py-2.5">
+        <label for="remember" class="inline-flex w-fit cursor-pointer items-center gap-2.5 select-none">
+          <input
+            id="remember"
+            type="checkbox"
+            name="remember"
+            value="1"
+            @checked(old('remember'))
+            class="size-4 cursor-pointer rounded border-line accent-blu6"
+          >
+          <span class="text-sm font-medium text-ink-soft">
+            Lembrar de mim neste dispositivo
+          </span>
+        </label>
+
+        <button type="submit" class="ht-btn-primary mt-1 w-full py-2.5">
           Entrar
         </button>
-
-        <p class="mt-2 text-center text-sm text-ink-soft">
-          Ainda não tem uma conta?
-          <a href="{{ route('site.register') }}" class="font-semibold text-accent hover:underline">
-            Cadastre-se agora
-          </a>
-        </p>
       </form>
+
+      {{-- ACESSO RÁPIDO EM 1 CLIQUE COM CONTA DEMO --}}
+      <div class="my-5 flex items-center gap-3">
+        <span class="h-px flex-1 bg-line"></span>
+        <span class="text-xs font-medium text-ink-soft">ou teste em 1 clique</span>
+        <span class="h-px flex-1 bg-line"></span>
+      </div>
+
+      <form action="{{ route('auth.demo') }}" method="POST">
+        @csrf
+        <button type="submit" class="ht-btn-secondary w-full py-2.5">
+          Entrar com Conta Demo
+        </button>
+      </form>
+
+      <p class="mt-5 text-center text-sm text-ink-soft">
+        Ainda não tem uma conta?
+        <a href="{{ route('site.register') }}" class="font-semibold text-accent hover:underline">
+          Cadastre-se agora
+        </a>
+      </p>
     </section>
   </div>
 </x-layout>
