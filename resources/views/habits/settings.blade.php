@@ -13,10 +13,13 @@
 
     <ul class="flex flex-col gap-3">
       @forelse ($habits as $item)
-        <li class="ht-card flex items-center justify-between gap-3 px-4 py-3.5">
-          <p class="font-semibold text-ink">
-            {{ $item->name }}
-          </p>
+        <li class="ht-card flex flex-wrap items-center justify-between gap-3 px-4 py-3.5">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <p class="font-semibold text-ink">
+              {{ $item->name }}
+            </p>
+            <x-habit-badge :habit="$item" />
+          </div>
 
           <div class="flex shrink-0 items-center gap-2">
             {{-- EDITAR --}}
@@ -29,20 +32,18 @@
               <x-icons.pen />
             </a>
 
-            {{-- EXCLUIR --}}
-            <form action="{{ route('habits.destroy', $item) }}" method="POST">
-              @csrf
-              @method('DELETE')
-
-              <button
-                type="submit"
-                title="Excluir hábito"
-                aria-label="Excluir {{ $item->name }}"
-                class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-red2 bg-red1 text-red6 transition hover:bg-red2/60"
-              >
-                <x-icons.trash />
-              </button>
-            </form>
+            {{-- ABRIR MODAL NATIVO DE EXCLUSÃO --}}
+            <button
+              type="button"
+              data-delete-habit
+              data-habit-name="{{ $item->name }}"
+              data-delete-url="{{ route('habits.destroy', $item) }}"
+              title="Excluir hábito"
+              aria-label="Excluir {{ $item->name }}"
+              class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-red2 bg-red1 text-red6 transition hover:bg-red2/60"
+            >
+              <x-icons.trash />
+            </button>
           </div>
         </li>
       @empty
@@ -57,4 +58,6 @@
       @endforelse
     </ul>
   </div>
+
+  <x-confirm-delete-modal />
 </x-layout>

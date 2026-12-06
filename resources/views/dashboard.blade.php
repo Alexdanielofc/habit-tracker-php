@@ -29,7 +29,7 @@
             @csrf
             <label
               for="habit-check-{{ $item->id }}"
-              class="flex cursor-pointer items-center justify-between gap-3 px-4 py-3.5"
+              class="flex cursor-pointer flex-wrap items-center justify-between gap-3 px-4 py-3.5"
             >
               <span class="flex items-center gap-3">
                 <input
@@ -50,14 +50,18 @@
                 </span>
               </span>
 
-              <span
-                @class([
-                  'rounded-full px-2.5 py-0.5 text-xs font-semibold',
-                  'border border-grn2 bg-grn1 text-grn7' => $completedToday,
-                  'bg-surface-2 text-ink-soft' => ! $completedToday,
-                ])
-              >
-                {{ $completedToday ? 'Concluído' : 'Pendente' }}
+              <span class="flex items-center gap-2">
+                <x-habit-badge :habit="$item" />
+
+                <span
+                  @class([
+                    'rounded-full px-2.5 py-0.5 text-xs font-semibold',
+                    'border border-grn2 bg-grn1 text-grn7' => $completedToday,
+                    'bg-surface-2 text-ink-soft' => ! $completedToday,
+                  ])
+                >
+                  {{ $completedToday ? 'Concluído' : 'Pendente' }}
+                </span>
               </span>
             </label>
           </form>

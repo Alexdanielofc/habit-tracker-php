@@ -78,4 +78,83 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+
+    // 3. Sugestão automática de cor ao trocar a Categoria na criação de hábito
+    const categorySelect = document.querySelector('[data-habit-category-select]');
+    const colorRadios = document.querySelectorAll('[data-habit-color-radio]');
+
+    if (categorySelect && colorRadios.length > 0) {
+        let colorManuallyChosen = false;
+
+        colorRadios.forEach((radio) => {
+            radio.addEventListener('change', () => {
+                colorManuallyChosen = true;
+            });
+        });
+
+        categorySelect.addEventListener('change', () => {
+            if (colorManuallyChosen) {
+                return;
+            }
+
+            const selectedOption = categorySelect.options[categorySelect.selectedIndex];
+            const defaultColor = selectedOption?.getAttribute('data-default-color');
+
+            if (!defaultColor) {
+                return;
+            }
+
+            colorRadios.forEach((radio) => {
+                radio.checked = radio.value === defaultColor;
+            });
+        });
+    }
+
+    // 4. Modal nativo <dialog> de confirmação de exclusão de hábito
+    const deleteDialog = document.getElementById('confirm-delete-dialog');
+    const deleteForm = document.getElementById('confirm-delete-form');
+    const deleteHabitName = document.getElementById('confirm-delete-habit-name');
+    const deleteTriggers = document.querySelectorAll('[data-delete-habit]');
+
+    if (deleteDialog && deleteForm && deleteHabitName && deleteTriggers.length > 0) {
+        const cancelBtn = deleteDialog.querySelector('[data-dialog-cancel]');
+        let lastTrigger = null;
+
+        deleteTriggers.forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                const habitName = trigger.getAttribute('data-habit-name') || '';
+                const deleteUrl = trigger.getAttribute('data-delete-url') || '';
+
+                lastTrigger = trigger;
+                deleteHabitName.textContent = `"${habitName}"`;
+                deleteForm.setAttribute('action', deleteUrl);
+
+                if (typeof deleteDialog.showModal === 'function') {
+                    deleteDialog.showModal();
+                    if (cancelBtn) {
+                        cancelBtn.focus();
+                    }
+                }
+            });
+        });
+
+        if (cancelBtn) {
+            cancelBtn.addEventListener('click', () => {
+                deleteDialog.close();
+            });
+        }
+
+        // Fecha ao clicar fora do card (no backdrop do <dialog>)
+        deleteDialog.addEventListener('click', (event) => {
+            if (event.target === deleteDialog) {
+                deleteDialog.close();
+            }
+        });
+
+        deleteDialog.addEventListener('close', () => {
+            if (lastTrigger) {
+                lastTrigger.focus();
+            }
+        });
+    }
 });

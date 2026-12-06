@@ -2,6 +2,7 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../../app/Enums/*.php';
 @source '../views/**/*.blade.php';
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));

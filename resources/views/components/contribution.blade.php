@@ -1,4 +1,7 @@
-@php use App\Models\Habit; @endphp
+@php
+  use App\Enums\HabitColor;
+  use App\Models\Habit;
+@endphp
 @props([
   'habit',
   'year' => null,
@@ -7,13 +10,20 @@
 @php
   $selectedYear = $year ?? now()->year;
   $weeks = Habit::generateYearGrid($selectedYear);
+  $habitColor = $habit->color instanceof HabitColor
+      ? $habit->color
+      : (HabitColor::tryFrom((string) $habit->color) ?? HabitColor::Blue);
+  $doneSquareClasses = $habitColor->dotClasses();
 @endphp
 
 <section class="ht-card p-5">
-  <div class="mb-3 flex items-center justify-between gap-2">
-    <h2 class="text-base font-bold text-ink">
-      {{ $habit->name }}
-    </h2>
+  <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h2 class="text-base font-bold text-ink">
+        {{ $habit->name }}
+      </h2>
+      <x-habit-badge :habit="$habit" />
+    </div>
     <span class="font-mono text-xs font-medium text-ink-soft">
       {{ $selectedYear }}
     </span>
@@ -30,11 +40,7 @@
             @else
               @php $done = $habit->wasCompletedOn($day); @endphp
               <div
-                @class([
-                  'size-3 rounded-[3px] transition hover:ring-2 hover:ring-blu4',
-                  'bg-blu6 dark:bg-blu5' => $done,
-                  'bg-slate-200 dark:bg-slate-800' => ! $done,
-                ])
+                class="size-3 rounded-[3px] transition hover:ring-2 hover:ring-blu4 {{ $done ? $doneSquareClasses : 'bg-slate-200 dark:bg-slate-800' }}"
                 title="{{ $day->format('d/m/Y') }} - {{ $day->locale('pt_BR')->translatedFormat('l') }}{{ $done ? ' (Concluído)' : '' }}"
               ></div>
             @endif
@@ -51,7 +57,7 @@
       <span>Não concluído</span>
     </div>
     <div class="flex items-center gap-1.5">
-      <span class="size-3 rounded-[3px] bg-blu6 dark:bg-blu5"></span>
+      <span class="size-3 rounded-[3px] {{ $doneSquareClasses }}"></span>
       <span>Concluído</span>
     </div>
   </div>

@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Enums\HabitCategory;
 use App\Models\Habit;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -40,12 +42,14 @@ class HabitFactory extends Factory
             'Praticar um instrumento musical por 20 minutos',
         ];
 
+        /** @var HabitCategory $category */
+        $category = $this->faker->randomElement(HabitCategory::cases());
+
         return [
-            'name' => $this
-                ->faker
-                ->unique()
-                ->randomElement($habits),
-            'user_id' => 1,
+            'name' => $this->faker->unique()->randomElement($habits),
+            'category' => $category->value,
+            'color' => $category->defaultColor()->value,
+            'user_id' => fn () => User::query()->value('id') ?? User::factory(),
         ];
     }
 }
